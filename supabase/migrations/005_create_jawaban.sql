@@ -20,6 +20,9 @@ CREATE TABLE IF NOT EXISTS public.jawaban (
 CREATE INDEX idx_jawaban_sesi_id ON public.jawaban(sesi_id);
 CREATE INDEX idx_jawaban_soal_id ON public.jawaban(soal_id);
 
+-- Mencegah duplikasi: satu sesi hanya boleh punya satu baris jawaban per soal
+CREATE UNIQUE INDEX idx_jawaban_sesi_soal ON public.jawaban(sesi_id, soal_id);
+
 -- RLS
 ALTER TABLE public.jawaban ENABLE ROW LEVEL SECURITY;
 
