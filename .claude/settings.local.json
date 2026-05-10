@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Depth 0 \"C:\\\\Users\\\\LENOVO\\\\Documents\\\\Project\\\\Web\\\\roads\")",
+      "Bash(Select-Object Name)"
+    ]
+  }
+}
