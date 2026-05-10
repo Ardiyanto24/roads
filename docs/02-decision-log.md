@@ -81,8 +81,6 @@ Dokumen ini mencatat semua keputusan penting yang dibuat selama sesi perancangan
 
 ---
 
-## Rekap & Export
-
 | # | Keputusan | Alasan |
 |---|-----------|--------|
 | D-29 | Export rekap nilai dalam format CSV | Cukup untuk kebutuhan saat ini, mudah dibuka di Excel/Sheets |
@@ -98,3 +96,17 @@ Dokumen ini mencatat semua keputusan penting yang dibuat selama sesi perancangan
 | D-32 | Backend & Database: Supabase (PostgreSQL) | Auth, database, storage, dan API dalam satu platform, free tier cukup untuk skala awal |
 | D-33 | Hosting: Vercel | Integrasi native dengan Next.js, free tier tersedia |
 | D-34 | Styling: Tailwind CSS | Utility-first, cepat untuk development, konsisten dengan desain system |
+
+---
+
+## Database & Migration
+
+| # | Keputusan | Alasan |
+|---|-----------|--------|
+| D-35 | Inisialisasi Supabase via project console, bukan Supabase CLI | Lebih cepat dan visual; CLI tidak terinstall di environment lokal |
+| D-36 | Migration SQL ditulis manual per tabel, bukan auto-generate | Kontrol penuh atas struktur, index, dan RLS policies dalam satu file |
+| D-37 | Ekstensi `uuid-ossp` untuk generate UUID | Standard Supabase/PostgreSQL, kompatibel dengan `auth.users.id` |
+| D-38 | Policy RLS tentor yang query `public.users` secara rekursif diperbaiki dengan function `SECURITY DEFINER` | Query ke tabel yang sama dari dalam RLS policy menyebabkan infinite recursion error |
+| D-39 | Function `is_tentor()` dibuat `SECURITY DEFINER` agar bisa query `public.users` tanpa memicu RLS | Satu-satunya cara reliabel untuk mengecek role di RLS policy tanpa recursion; function terpisah dari policy agar mudah di-audit |
+| D-40 | Migration 006 tidak membuat ulang policy `tentor_read_all_data` — diserahkan ke migration 007 | Migration 007 yang mendefinisikan function `is_tentor()`, sehingga 006 tidak bisa mereferensinya tanpa error urutan eksekusi |
+| D-41 | UNIQUE index pada `jawaban(sesi_id, soal_id)` untuk mencegah duplikasi baris | Auto-save meng-update baris yang sama (bukan insert baru); tanpa constraint, refresh atau network retry bisa membuat duplikat |
