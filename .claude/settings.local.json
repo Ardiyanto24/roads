@@ -4,7 +4,11 @@
       "Bash(Get-ChildItem -Depth 0 \"C:\\\\Users\\\\LENOVO\\\\Documents\\\\Project\\\\Web\\\\roads\")",
       "Bash(Select-Object Name)",
       "Bash(Get-ChildItem -Recurse -Depth 0 -Directory)",
-      "Bash(Select-Object FullName)"
+      "Bash(Select-Object FullName)",
+      "Bash(npx create-next-app@latest *)",
+      "Bash(cp -r /tmp/roads-temp/public/* ./public/)",
+      "Bash(cp -r /tmp/roads-temp/src/app/* ./src/app/)",
+      "Bash(cp -r /tmp/roads-temp/node_modules ./node_modules)"
     ]
   }
 }
