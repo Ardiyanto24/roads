@@ -9,10 +9,10 @@
 ## Status Project
 
 **Fase aktif:** Fase 1 — Setup & Fondasi
-**Progress:** Task 1.1 s/d 1.5 selesai
-**Task terakhir selesai:** 1.5 — Jalankan Migration (10/05/2026)
+**Progress:** Task 1.1 s/d 1.8 selesai
+**Task terakhir selesai:** 1.8 — Halaman Login (11/05/2026)
 **Task sedang dikerjakan:** —
-**Task selanjutnya:** 1.6 — Setup Supabase Client
+**Task selanjutnya:** 2.1 — Komponen UI Dasar Siswa
 **Tanggal update terakhir:** 11/05/2026
 
 ---
@@ -28,9 +28,9 @@
 | 1.3 — Setup Supabase Project | ✅ Selesai | 10/05/2026 | Project via console, credentials di .env, deps supabase-js + ssr terinstall |
 | 1.4 — Tulis Migration SQL | ✅ Selesai | 10/05/2026 | 8 file migration (001-008): users, paket, soal, sesi, jawaban, RLS, fix recursion, delta v2 |
 | 1.5 — Jalankan Migration | ✅ Selesai | 10/05/2026 | Migration sudah dieksekusi (tercatat di decision log D-35 s/d D-42) |
-| 1.6 — Setup Supabase Client | ⏳ Belum | — | — |
-| 1.7 — Middleware Proteksi Rute | ⏳ Belum | — | — |
-| 1.8 — Halaman Login | ⏳ Belum | — | — |
+| 1.6 — Setup Supabase Client | ✅ Selesai | 11/05/2026 | Supabase browser & server client + types |
+| 1.7 — Middleware Proteksi Rute | ✅ Selesai | 11/05/2026 | src/middleware.ts, redirect by role & is_active |
+| 1.8 — Halaman Login | ✅ Selesai | 11/05/2026 | Server + client component + Button UI + AKUN-TEST.md |
 
 ### FASE 2 — Sisi Siswa
 
@@ -89,6 +89,18 @@
 - Alasan: Kontrol penuh atas struktur, index, dan RLS policies dalam satu file
 - Dampak: 8 file di supabase/migrations/ (001-008)
 
+**[1.7] Middleware di src/middleware.ts (bukan di src/app/)**
+- Konteks: middleware proteksi rute Next.js
+- Keputusan: File ditempatkan di src/middleware.ts, bukan src/app/middleware.ts
+- Alasan: Next.js App Router hanya membaca middleware dari src/middleware.ts
+- Dampak: src/middleware.ts
+
+**[1.8] Login menggunakan email via Supabase Auth**
+- Konteks: autentikasi login
+- Keputusan: Form login menggunakan input email, signInWithPassword dari Supabase Auth
+- Alasan: Supabase Auth signInWithPassword membutuhkan parameter email, bukan username
+- Dampak: src/app/login/_components/LoginForm.tsx, AKUN-TEST.md
+
 ---
 
 ## File yang Sudah Dibuat
@@ -111,6 +123,14 @@
 - `supabase/migrations/008_fixes_v2.sql` — delta perubahan v2 (Task 1.4)
 - `docs/01-system-architecture.md` s/d `docs/10-project-structure.md` — 10 file spesifikasi (Task 1.1)
 - `CLAUDE.md`, `MEMORY.md`, `MEMORY-GUIDE.md` — konfigurasi project (Task 1.1)
+- `src/lib/supabase/client.ts` — Supabase browser client (Task 1.6)
+- `src/lib/supabase/server.ts` — Supabase server client (Task 1.6)
+- `src/types/index.ts` — TypeScript type definitions (Task 1.6)
+- `src/middleware.ts` — middleware proteksi rute (Task 1.7)
+- `src/app/login/page.tsx` — halaman login server component (Task 1.8)
+- `src/app/login/_components/LoginForm.tsx` — form login client component (Task 1.8)
+- `src/components/ui/Button.tsx` — komponen tombol reusable 3 varian (Task 1.8)
+- `AKUN-TEST.md` — 2 akun test tentor & siswa (Task 1.7)
 
 ---
 
@@ -122,8 +142,8 @@
 
 ## Catatan Sesi Terakhir
 
-**Sesi [11/05/2026] — Review progress & update MEMORY.md**
-- Task yang selesai: review progress via git history; update MEMORY.md sesuai kondisi aktual
-- Keputusan penting: MEMORY.md tidak mencerminkan progress sebenarnya (53 commits sudah ada sejak 10/05/2026). Setelah diperbaiki, progress aktual sampai task 1.5.
-- Masalah ditemukan: tidak ada
-- Untuk sesi berikutnya: mulai dari Task 1.6 — Setup Supabase Client (client.ts, server.ts)
+**Sesi [11/05/2026] — Task 1.6 sampai 1.8**
+- Task yang selesai: 1.6 (Supabase Client & Types), 1.7 (Middleware), 1.8 (Login + Button)
+- Keputusan penting: middleware ditempatkan di src/middleware.ts (bukan src/app/); login pakai email via Supabase Auth
+- Masalah ditemukan: migration harus dijalankan manual via Supabase Dashboard SQL Editor sebelum login bisa digunakan
+- Untuk sesi berikutnya: mulai dari Task 2.1 — Komponen UI Dasar Siswa (PaketCard, SoalView, dll)
