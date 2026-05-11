@@ -14,7 +14,9 @@
       "Bash(supabase/migrations)",
       "Bash(cat .env)",
       "Bash(cat .env.local)",
-      "Bash(git rm *)"
+      "Bash(git rm *)",
+      "Bash(curl *)",
+      "Bash(move *)"
     ]
   }
 }
