@@ -8,7 +8,7 @@ Dua akun untuk menguji middleware proteksi rute.
 
 | Field | Value |
 |-------|-------|
-| Username | `tentor.utama` |
+| Email | `tentor.utama@roads.test` |
 | Password | `tentor123` |
 | Nama | Tentor Utama |
 | Role | `tentor` |
@@ -18,7 +18,7 @@ Dua akun untuk menguji middleware proteksi rute.
 
 | Field | Value |
 |-------|-------|
-| Username | `siswa.uji` |
+| Email | `siswa.uji@roads.test` |
 | Password | `siswa123` |
 | Nama | Siswa Uji Coba |
 | Role | `siswa` |
@@ -94,7 +94,7 @@ BEGIN
 END $$;
 ```
 
-> **Catatan:** Jika kamu menggunakan metode login email (bukan username), gunakan `tentor.utama@roads.test` / `tentor123` dan `siswa.uji@roads.test` / `siswa123` untuk login.
+> Login menggunakan email (field `email` di Supabase Auth).
 
 ---
 
@@ -102,8 +102,8 @@ END $$;
 
 1. Jalankan `npm run dev`
 2. Buka `http://localhost:3000` → harus redirect ke `/login`
-3. Login sebagai `tentor.utama` / `tentor123` → redirect ke `/tentor/dashboard`
+3. Login sebagai `tentor.utama@roads.test` / `tentor123` → redirect ke `/tentor/dashboard`
 4. Coba akses `/siswa/dashboard` → harus redirect ke `/tentor/dashboard`
-5. Logout, login sebagai `siswa.uji` / `siswa123` → redirect ke `/siswa/dashboard`
+5. Logout, login sebagai `siswa.uji@roads.test` / `siswa123` → redirect ke `/siswa/dashboard`
 6. Coba akses `/tentor/dashboard` → harus redirect ke `/siswa/dashboard`
 7. Coba akses `/login` saat sudah login → redirect ke dashboard masing-masing

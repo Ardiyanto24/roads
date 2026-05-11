@@ -1,7 +1,7 @@
 // src/app/login/_components/LoginForm.tsx
 
 // Input:   -
-// Sistem:  Form login dengan input username dan password. Saat submit, panggil
+// Sistem:  Form login dengan input email dan password. Saat submit, panggil
 //          Supabase Auth signInWithPassword. Jika berhasil, query tabel users
 //          untuk dapatkan role, lalu redirect ke /siswa/dashboard atau
 //          /tentor/dashboard. Jika gagal, tampilkan pesan error di bawah form.
@@ -16,7 +16,7 @@ import { createClient } from '@/lib/supabase/client'
 import Button from '@/components/ui/Button'
 
 export default function LoginForm() {
-  const [username, setUsername] = useState('')
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
@@ -28,10 +28,6 @@ export default function LoginForm() {
     setError(null)
     setIsLoading(true)
 
-    // Supabase Auth membutuhkan email, tapi kita gunakan username.
-    // Format email dummy agar lolos validasi: username@app.roads
-    const email = `${username}@app.roads`
-
     const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
       email,
       password,
@@ -39,7 +35,7 @@ export default function LoginForm() {
 
     if (authError || !authData.user) {
       setError(authError?.message === 'Invalid login credentials'
-        ? 'Username atau password salah'
+        ? 'Email atau password salah'
         : authError?.message ?? 'Gagal masuk. Silakan coba lagi.'
       )
       setIsLoading(false)
@@ -64,19 +60,19 @@ export default function LoginForm() {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-5 w-full max-w-sm">
-      {/* Input Username */}
+      {/* Input Email */}
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="username" className="text-[#6B7280] text-sm font-medium">
-          Username
+        <label htmlFor="email" className="text-[#6B7280] text-sm font-medium">
+          Email
         </label>
         <input
-          id="username"
-          type="text"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-          placeholder="Masukkan username"
+          id="email"
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Masukkan email"
           required
-          autoComplete="username"
+          autoComplete="email"
           className="
             w-full px-4 py-[10px] rounded-[8px] border border-[#D1D5DB]
             bg-white text-[#1A1A2E] text-[15px] outline-none
