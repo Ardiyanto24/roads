@@ -9,9 +9,11 @@
 ## Status Project
 
 **Fase aktif:** Fase 1 — Setup & Fondasi
-**Task terakhir selesai:** —
+**Progress:** Task 1.1 s/d 1.5 selesai
+**Task terakhir selesai:** 1.5 — Jalankan Migration (10/05/2026)
 **Task sedang dikerjakan:** —
-**Tanggal update terakhir:** 10/05/2026
+**Task selanjutnya:** 1.6 — Setup Supabase Client
+**Tanggal update terakhir:** 11/05/2026
 
 ---
 
@@ -21,11 +23,11 @@
 
 | Task | Status | Tanggal | Catatan |
 |------|--------|---------|---------|
-| 1.1 — Inisialisasi Struktur Project | ⏳ Belum | — | — |
-| 1.2 — Init Next.js dan Dependencies | ⏳ Belum | — | — |
-| 1.3 — Setup Supabase Project | ⏳ Belum | — | — |
-| 1.4 — Tulis Migration SQL | ⏳ Belum | — | — |
-| 1.5 — Jalankan Migration | ⏳ Belum | — | — |
+| 1.1 — Inisialisasi Struktur Project | ✅ Selesai | 10/05/2026 | Semua folder sesuai docs/10-project-structure.md sudah dibuat |
+| 1.2 — Init Next.js dan Dependencies | ✅ Selesai | 10/05/2026 | Next.js 16.2.6 + TypeScript strict + Tailwind v4 + ESLint + path alias @/ |
+| 1.3 — Setup Supabase Project | ✅ Selesai | 10/05/2026 | Project via console, credentials di .env, deps supabase-js + ssr terinstall |
+| 1.4 — Tulis Migration SQL | ✅ Selesai | 10/05/2026 | 8 file migration (001-008): users, paket, soal, sesi, jawaban, RLS, fix recursion, delta v2 |
+| 1.5 — Jalankan Migration | ✅ Selesai | 10/05/2026 | Migration sudah dieksekusi (tercatat di decision log D-35 s/d D-42) |
 | 1.6 — Setup Supabase Client | ⏳ Belum | — | — |
 | 1.7 — Middleware Proteksi Rute | ⏳ Belum | — | — |
 | 1.8 — Halaman Login | ⏳ Belum | — | — |
@@ -69,13 +71,46 @@
 
 ## Keputusan Teknis yang Sudah Dibuat
 
-*Belum ada keputusan teknis yang dicatat.*
+**[1.2] Pemilihan versi dan stack**
+- Konteks: inisialisasi project Next.js
+- Keputusan: Next.js 16.2.6 + React 19.2.4 + Tailwind v4 + TypeScript strict
+- Alasan: Versi terbaru yang stabil saat project dimulai
+- Dampak: package.json, tsconfig.json, next.config.ts, eslint.config.mjs, postcss.config.mjs
+
+**[1.3] Inisialisasi Supabase via console**
+- Konteks: setup Supabase project
+- Keputusan: Inisialisasi via Supabase console, bukan CLI
+- Alasan: Lebih cepat dan visual; CLI tidak terinstall di environment lokal
+- Dampak: .env (NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY)
+
+**[1.4-1.5] Strategi migration SQL manual**
+- Konteks: penulisan dan eksekusi migration database
+- Keputusan: Migration SQL ditulis manual per tabel, bukan auto-generate
+- Alasan: Kontrol penuh atas struktur, index, dan RLS policies dalam satu file
+- Dampak: 8 file di supabase/migrations/ (001-008)
 
 ---
 
 ## File yang Sudah Dibuat
 
-*Belum ada file yang dibuat.*
+- `package.json` — dependencies project (Task 1.2)
+- `tsconfig.json` — TypeScript strict mode + path alias @/ (Task 1.2)
+- `next.config.ts` — konfigurasi Next.js (Task 1.2)
+- `postcss.config.mjs` — konfigurasi PostCSS/Tailwind (Task 1.2)
+- `eslint.config.mjs` — konfigurasi ESLint (Task 1.2)
+- `.env` — credentials Supabase (Task 1.3)
+- `src/app/layout.tsx` — root layout Next.js (Task 1.2)
+- `src/app/globals.css` — global styles Tailwind (Task 1.2)
+- `supabase/migrations/001_create_users.sql` — tabel users (Task 1.4)
+- `supabase/migrations/002_create_paket.sql` — tabel paket (Task 1.4)
+- `supabase/migrations/003_create_soal.sql` — tabel soal (Task 1.4)
+- `supabase/migrations/004_create_sesi.sql` — tabel sesi (Task 1.4)
+- `supabase/migrations/005_create_jawaban.sql` — tabel jawaban (Task 1.4)
+- `supabase/migrations/006_rls_policies.sql` — RLS policies (Task 1.4)
+- `supabase/migrations/007_fix_users_recursion.sql` — fix infinite recursion (Task 1.4)
+- `supabase/migrations/008_fixes_v2.sql` — delta perubahan v2 (Task 1.4)
+- `docs/01-system-architecture.md` s/d `docs/10-project-structure.md` — 10 file spesifikasi (Task 1.1)
+- `CLAUDE.md`, `MEMORY.md`, `MEMORY-GUIDE.md` — konfigurasi project (Task 1.1)
 
 ---
 
@@ -87,4 +122,8 @@
 
 ## Catatan Sesi Terakhir
 
-*Belum ada sesi yang dicatat. Ini adalah awal project.*
+**Sesi [11/05/2026] — Review progress & update MEMORY.md**
+- Task yang selesai: review progress via git history; update MEMORY.md sesuai kondisi aktual
+- Keputusan penting: MEMORY.md tidak mencerminkan progress sebenarnya (53 commits sudah ada sejak 10/05/2026). Setelah diperbaiki, progress aktual sampai task 1.5.
+- Masalah ditemukan: tidak ada
+- Untuk sesi berikutnya: mulai dari Task 1.6 — Setup Supabase Client (client.ts, server.ts)
