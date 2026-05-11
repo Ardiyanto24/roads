@@ -16,26 +16,36 @@ Baca file ini sebelum melakukan apapun. Ini adalah sumber kebenaran tunggal untu
 
 ## Dokumen Spesifikasi
 
-Sebelum menulis atau mengedit kode apapun, baca dokumen yang relevan di folder `docs/`:
+### Aturan baca dokumen
 
-| Dokumen | Kapan dibaca |
-|---------|-------------|
-| `docs/01-system-architecture.md` | Selalu — gambaran besar sistem |
-| `docs/02-decision-log.md` | Sebelum membuat keputusan teknis apapun |
-| `docs/03-data-schema.md` | Saat mengerjakan database, query, atau tipe data |
-| `docs/04-auth-specification.md` | Saat mengerjakan login, middleware, atau proteksi rute |
-| `docs/05-student-feature-specification.md` | Saat mengerjakan halaman atau fitur sisi siswa |
-| `docs/06-teacher-feature-specification.md` | Saat mengerjakan halaman atau fitur sisi tentor |
-| `docs/07-system-feature-specification.md` | Saat mengerjakan auto-save, penilaian, parsing, atau export |
-| `docs/08-user-flow.md` | Saat mengerjakan navigasi atau alur antar halaman |
-| `docs/09-user-interface.md` | Saat mengerjakan tampilan, komponen, atau styling |
-| `docs/10-project-structure.md` | Saat membuat file baru atau mencari lokasi file |
+- **Jangan baca semua dokumen di awal sesi**
+- Baca **hanya dokumen yang disebutkan secara eksplisit** di prompt task yang sedang dikerjakan
+- Jika prompt tidak menyebutkan dokumen tertentu, identifikasi **satu dokumen paling relevan** berdasarkan tabel di bawah, dan baca itu saja
+- Dokumen lain dibaca **on-demand** — hanya jika muncul ketidakpastian spesifik saat menulis kode
+- Setelah selesai membaca dokumen yang diperlukan, langsung kerjakan task tanpa membaca dokumen lain secara preventif
 
-**Aturan wajib:** Jangan berasumsi tentang struktur, nama file, atau perilaku sistem. Selalu verifikasi ke dokumen.
+### Peta dokumen (referensi cepat)
+
+| Dokumen | Berisi informasi tentang |
+|---------|--------------------------|
+| `docs/01-system-architecture.md` | Gambaran besar sistem, dependency antar layer |
+| `docs/02-decision-log.md` | Keputusan teknis yang sudah dibuat, alasan di baliknya |
+| `docs/03-data-schema.md` | Struktur tabel, kolom, tipe data |
+| `docs/04-auth-specification.md` | Login, session, middleware, proteksi rute |
+| `docs/05-student-feature-specification.md` | Fitur dan perilaku halaman sisi siswa |
+| `docs/06-teacher-feature-specification.md` | Fitur dan perilaku halaman sisi tentor |
+| `docs/07-system-feature-specification.md` | Auto-save, penilaian, parsing soal, export CSV |
+| `docs/08-user-flow.md` | Navigasi dan alur perpindahan antar halaman |
+| `docs/09-user-interface.md` | Design system, warna, komponen, styling |
+| `docs/10-project-structure.md` | Struktur folder, lokasi file |
+
+**Aturan wajib:** Jangan berasumsi tentang struktur, nama file, atau perilaku sistem. Jika ragu, verifikasi ke dokumen yang relevan — bukan ke semua dokumen.
+
+---
 
 ### Wajib dibaca di awal setiap sesi baru
 
-Sebelum mengerjakan task apapun di sesi baru, selalu baca dua file ini terlebih dahulu:
+Sebelum mengerjakan task apapun di sesi baru, baca dua file ini — **hanya dua ini**:
 
 1. `MEMORY.md` — status project terkini, task yang sudah selesai, masalah terbuka, dan catatan sesi terakhir
 2. `CLAUDE.md` — file ini, untuk refresh konteks dan aturan
@@ -70,7 +80,7 @@ roads/
 └── docs/                     # Semua dokumen spesifikasi
 ```
 
-Struktur lengkap ada di `docs/10-project-structure.md`.
+Struktur lengkap ada di `docs/10-project-structure.md` — baca hanya jika perlu membuat file baru atau mencari lokasi file.
 
 ---
 
@@ -157,25 +167,30 @@ Struktur lengkap ada di `docs/10-project-structure.md`.
 
 ---
 
-## Flow Wajib Setiap Menulis File
+## Flow Menulis File
 
-Setiap kali selesai menulis atau mengedit satu file, jalankan flow berikut **secara otomatis tanpa menunggu instruksi dari pengguna:**
+Fokus Claude hanya pada **menulis kode yang benar**. Lint dan commit adalah tanggung jawab pengguna.
 
 ```
-1. Tulis file
-2. Lint file  →  bash scripts/post-write.sh <path-file>
-3. Jika lint GAGAL  →  perbaiki error, ulangi dari langkah 2
-4. Jika lint PASS   →  commit file  →  bash scripts/auto-commit.sh <path-file> <type> <scope> <deskripsi>
-5. Lanjut ke file berikutnya
+1. Tulis semua file yang diminta dalam satu task
+2. Lanjut ke task berikutnya
 ```
 
-**Jangan pernah:**
-- Menunggu pengguna untuk trigger lint atau commit
-- Menggabungkan beberapa file dalam satu commit
-- Commit sebelum lint pass
-- Lanjut ke file berikutnya sebelum file sekarang berhasil di-commit
+### Di akhir setiap sesi
 
-**Jika lint gagal lebih dari 2 kali pada file yang sama**, berhenti dan laporkan error ke pengguna.
+Sebelum menutup sesi, tampilkan daftar pesan commit untuk semua file yang ditulis dalam sesi ini, dalam urutan yang logis:
+
+```
+File yang siap di-commit:
+
+git add src/types/index.ts
+git commit -m "feat(types): definisikan semua TypeScript types"
+
+git add src/lib/supabase/client.ts
+git commit -m "feat(supabase): buat browser client"
+```
+
+**Jangan jalankan git apapun** — hanya tampilkan perintahnya. Pengguna yang menjalankan sendiri.
 
 ---
 
