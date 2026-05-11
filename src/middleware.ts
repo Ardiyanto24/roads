@@ -1,4 +1,4 @@
-// src/app/middleware.ts
+// src/middleware.ts
 
 // Input:   request (NextRequest) dari setiap rute yang cocok dengan config.matcher
 // Sistem:  Cek session Supabase dari cookie via createClient(). Jika tidak ada session,
