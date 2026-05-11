@@ -11,7 +11,9 @@
       "Bash(cp -r /tmp/roads-temp/node_modules ./node_modules)",
       "Bash(dir /s /b /a:-d src\\\\*)",
       "Bash(findstr /v \"node_modules\")",
-      "Bash(supabase/migrations)"
+      "Bash(supabase/migrations)",
+      "Bash(cat .env)",
+      "Bash(cat .env.local)"
     ]
   }
 }
