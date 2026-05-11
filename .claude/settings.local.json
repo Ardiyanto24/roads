@@ -8,7 +8,10 @@
       "Bash(npx create-next-app@latest *)",
       "Bash(cp -r /tmp/roads-temp/public/* ./public/)",
       "Bash(cp -r /tmp/roads-temp/src/app/* ./src/app/)",
-      "Bash(cp -r /tmp/roads-temp/node_modules ./node_modules)"
+      "Bash(cp -r /tmp/roads-temp/node_modules ./node_modules)",
+      "Bash(dir /s /b /a:-d src\\\\*)",
+      "Bash(findstr /v \"node_modules\")",
+      "Bash(supabase/migrations)"
     ]
   }
 }
